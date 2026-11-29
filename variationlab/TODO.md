@@ -15,13 +15,22 @@
 - [x] Server-Sent Events are served at `/api/class-data/stream`; the client has a five-second polling fallback when the live stream is unavailable.
 - [x] Dashboard cards are strictly ordered Investigations 1–8. Investigations 1, 2, 3, 7, and 8 show touching-bar histograms with automatically adapting intervals; Investigations 4, 5, and 6 show separated categorical bars and tallies.
 - [x] Make the left panel hidden/collapsed by default and set it to expand only when clicked (for example, with a toggle button). When the left panel is hidden, allow the right panel to automatically expand and take up the extra available width.
-- [x] Arrange the eight investigation cards in chronological order in a 2-column by 4-row grid (two investigations per row: 1/2, 3/4, 5/6, and 7/8). On narrow screens, use a one-column fallback to prevent overflow.
+- [x] Arrange the eight investigation cards in chronological order with four columns and two rows: investigations 1–4 in the first row and investigations 5–8 in the second row. As the available container narrows, fall back to two columns and then one column at the narrowest sizes to prevent overflow.
 - [x] Make pictures inside each investigation card as large as the available card/deck space allows while keeping them contained: preserve the natural aspect ratio, with no overflow, cropping, or distortion. Chart titles, tags, plots, and footnotes must continue to fit or wrap without overlapping text; investigation-card shadows and hover lift remain removed.
 - [x] The public GET snapshot and SSE payload contain only grouped histogram intervals/frequencies and category tallies—not raw observations, per-row arrays, submission IDs, or exact minimum/maximum values. Student-facing grouping labels remain neutral and totals protect privacy; full rows are available only through teacher-key-protected CSV export.
 
 ## Bilingual lesson primer
 
-- [x] Before the investigation grid, add the Starter, Learning Objectives, and Key Terms from the supplied PowerPoint, with all content presented in both English and Traditional Chinese. Include both starter prompts, the What/Why/How objectives, and the slide's key terms with bilingual definitions.
+- [x] Keep the lesson primer before the investigation grid. Make the first full-width panel an interesting English-only Starter challenge about predicting how hand-span measurements and tongue-rolling categories will differ, with an accessible interactive reveal of the prediction. Follow it with a separate English-only What/Why/How learning-objectives panel, then Key Terms. Remove all Traditional Chinese translations from the page except inside the Key Terms 關鍵詞彙 section. Change the font color of every remaining Traditional Chinese string to blue.
+- [x] Using the attached Word document, make each Key Terms item an interactive, accessible click/tap flip card: show the English term and its Traditional Chinese equivalent on the front; reveal the English definition and its Traditional Chinese translation on the back. Include the exact DOCX content and order: Histogram 直方圖 — “Bars touch.” / “長條相連。”; Bar chart 棒形圖 — “Bars are separate.” / “長條之間分開。”; Continuous variation 連續變異 — “Values lie along a measured range.” / “數值分布於可量度的範圍內。”; Discontinuous variation 不連續變異 — “Traits fall into named categories.” / “特徵分為有名稱的類別。”; Variation 變異 — “Differences between individuals.” / “個體之間的差異。”; Phenotype 表現型 — “An observable characteristic.” / “可觀察到的特徵。”; Frequency 頻數 — “The number of observations.” / “觀察的次數。”; Class interval 組距 — “A range used to group values.” / “用來將數值分組的範圍。”
+
+## Workbook download area
+
+- [x] Remove completely the current explanatory paragraph beginning “Learning goals, safe methods, risk checks…” and ending “student data.” Directly underneath the heading “Take all eight investigations offline”, add English and Chinese language icons. Keep both PDF download links working with their existing destinations.
+
+## Plenary
+
+- [x] Add a Plenary section after the investigation cards. Set the font size of the Plenary section to 22px (or 22pt). Start with the exact question “How are you going to plot the graphs?” and include wrap-up questions about identifying variables, spotting anomalies, and drawing conclusions from evidence.
 
 ## Teacher utilities and production safety
 

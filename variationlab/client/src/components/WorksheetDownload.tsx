@@ -9,13 +9,10 @@ export default function WorksheetDownload() {
       <div className="worksheet-download-copy">
         <p className="worksheet-download-kicker">Offline field workbooks · 18-page A4 PDFs</p>
         <h3 id="worksheet-download-title">Take all eight investigations offline</h3>
-        <p className="worksheet-download-description">
-          Learning goals, safe methods, risk checks, blank data tables, graph pages, and investigation images.
-          The bilingual edition keeps English instructions and adds Traditional Chinese keywords.
-        </p>
-        <p className="worksheet-download-note">
-          Both are blank templates; neither includes live class submissions or student data.
-        </p>
+        <div className="worksheet-language-icons" role="group" aria-label="Workbook language editions">
+          <span className="worksheet-language-icon"><span className="language-flag" aria-hidden="true">🇬🇧</span><span>English</span></span>
+          <span className="worksheet-language-icon"><span className="language-flag" aria-hidden="true">🇹🇼</span><span>Traditional Chinese keywords</span></span>
+        </div>
       </div>
       <div className="worksheet-download-actions" aria-label="Student workbook PDF editions">
         <a

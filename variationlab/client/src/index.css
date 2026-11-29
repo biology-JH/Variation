@@ -302,3 +302,52 @@ body { font-size: 26px; }
 .creator-credit { display: flex; justify-content: flex-end; align-items: center; gap: 8px; min-height: 50px; margin: 0; color: #fff; text-align: right; }
 .creator-credit img { display: block; width: 50px; height: 50px; flex: 0 0 50px; object-fit: contain; }
 .creator-credit strong { min-width: 0; max-width: 100%; color: #fff; font-size: 24px; font-weight: 800; line-height: 1.15; }
+
+
+/* Sequential lesson panels, accessible term cards, language icons, and the Plenary. */
+.primer-main-grid { grid-template-columns: 1fr; }
+.primer-card-terms { grid-column: auto; }
+.primer-card-heading h3 span[lang="zh-Hant"] { color: #1d4ed8; }
+.primer-card-starter { border: 2px solid #aebfff; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 72%); }
+.starter-kicker { margin: 0 0 8px; color: #3856c8; font-size: 15px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.starter-intro { margin: 12px 0 16px; color: #33415d; font-size: 20px; line-height: 1.45; }
+.starter-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.starter-scenario { min-width: 0; padding: 16px 18px; border: 1px solid #dce3f1; border-radius: 12px; background: rgba(255,255,255,.9); }
+.starter-scenario-tag { color: #657390; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.starter-scenario strong { display: block; margin-top: 5px; color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-size: 24px; }
+.starter-scenario p { margin: 6px 0 0; color: #52617c; font-size: 18px; line-height: 1.4; }
+.starter-question { margin: 16px 0 12px; color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1.4; }
+.starter-reveal-button { min-height: 48px; padding: 10px 16px; border: 0; border-radius: 9px; background: var(--cobalt); color: #fff; font-size: 18px; font-weight: 800; }
+.starter-reveal-button:hover { background: #4b6ef1; }
+.starter-reveal-button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+.starter-prediction { margin-top: 14px; padding: 14px 16px; border-left: 4px solid var(--mint); border-radius: 8px; background: #f1fbf8; color: #263853; font-size: 18px; line-height: 1.45; }
+.starter-prediction strong { display: block; margin-bottom: 4px; color: var(--ink); }
+.starter-prediction p { margin: 0; }
+.primer-term-card { display: block; width: 100%; min-width: 0; min-height: 230px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; perspective: 1100px; }
+.primer-term-card-inner { position: relative; display: grid; min-height: 230px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
+.primer-term-card.is-flipped .primer-term-card-inner { transform: rotateY(180deg); }
+.primer-term-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-width: 0; padding: 18px; border: 1px solid #dce3f1; border-radius: 12px; background: #f6f8fc; overflow-wrap: anywhere; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.primer-term-front { align-items: center; text-align: center; }
+.primer-term-back { transform: rotateY(180deg); background: #fff; }
+.primer-term-name { display: block; color: var(--ink); font-size: 21px; font-weight: 800; line-height: 1.3; }
+.primer-term-definition { color: #33415d; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.primer-term-translation { color: #1d4ed8; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.primer-term-hint { margin-top: auto; color: #687793; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.primer-term-card:hover .primer-term-face { border-color: #91a7ff; }
+.primer-term-card:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 4px; }
+.primer-term-card:focus-visible .primer-term-face { border-color: #1d4ed8; }
+.worksheet-language-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; }
+.worksheet-language-icon { display: inline-flex; align-items: center; gap: 8px; color: #33415d; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.language-flag { font-size: 25px; line-height: 1; }
+.plenary-section { margin-top: 30px; padding: 22px 26px; border: 1px solid rgba(145,167,255,.38); border-radius: 16px; background: rgba(255,255,255,.07); color: #f6f8ff; font-size: 22px; line-height: 1.45; }
+.plenary-section h2 { margin: 0 0 12px; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.3; }
+.plenary-section ol { display: grid; gap: 9px; margin: 0; padding-left: 30px; }
+.plenary-section li { padding-left: 5px; color: #e1e7f5; font-size: 22px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .primer-term-card-inner { transition: none; } }
+@media (max-width: 560px) { .starter-comparison { grid-template-columns: 1fr; }.plenary-section { padding: 18px 16px; }.plenary-section ol { padding-left: 24px; } }
+
+
+/* Wide-screen investigation layout: four cards per row, then responsive fallbacks. */
+.chronological-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 1000px) { .chronological-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.chronological-grid .chart-card { grid-column: auto; } }
+@container (max-width: 560px) { .chronological-grid { grid-template-columns: 1fr; }.chronological-grid .chart-card { grid-column: auto; } }

@@ -36,9 +36,9 @@ const emptySnapshot: Snapshot = {
 const categoryLabels: Record<string, string> = { can: "Can", cannot: "Cannot", brown: "Brown", blue: "Blue", green: "Green", hazel: "Hazel" };
 const lessonKeyTerms = [
   { english: "Histogram", chinese: "直方圖", definition: "Bars touch.", definitionZh: "長條相連。" },
-  { english: "Discontinuous variation", chinese: "不連續變異", definition: "Traits fall into named categories.", definitionZh: "特徵分為有名稱的類別。" },
-  { english: "Continuous variation", chinese: "連續變異", definition: "Values lie along a measured range.", definitionZh: "數值分布於可量度的範圍內。" },
   { english: "Bar chart", chinese: "棒形圖", definition: "Bars are separate.", definitionZh: "長條之間分開。" },
+  { english: "Continuous variation", chinese: "連續變異", definition: "Values lie along a measured range.", definitionZh: "數值分布於可量度的範圍內。" },
+  { english: "Discontinuous variation", chinese: "不連續變異", definition: "Traits fall into named categories.", definitionZh: "特徵分為有名稱的類別。" },
   { english: "Variation", chinese: "變異", definition: "Differences between individuals.", definitionZh: "個體之間的差異。" },
   { english: "Phenotype", chinese: "表現型", definition: "An observable characteristic.", definitionZh: "可觀察到的特徵。" },
   { english: "Frequency", chinese: "頻數", definition: "The number of observations.", definitionZh: "觀察的次數。" },
@@ -120,6 +120,8 @@ export default function Home() {
   const [submitting, setSubmitting] = useState(false);
   const [teacherOpen, setTeacherOpen] = useState(false);
   const [entryPanelOpen, setEntryPanelOpen] = useState(false);
+  const [flippedTerms, setFlippedTerms] = useState<Set<string>>(() => new Set());
+  const [starterRevealed, setStarterRevealed] = useState(false);
   const [teacherKey, setTeacherKey] = useState("");
   const [live, setLive] = useState(false);
   const [consentGiven, setConsentGiven] = useState(false);
@@ -148,6 +150,12 @@ export default function Home() {
   }, [loadSnapshot]);
 
   const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
+  const toggleTermCard = (english: string) => setFlippedTerms((current) => {
+    const next = new Set(current);
+    if (next.has(english)) next.delete(english);
+    else next.add(english);
+    return next;
+  });
   const hasAnyValue = useMemo(() => Object.values(form).some(Boolean) || leafLengths.some(Boolean) || seedMasses.some(Boolean), [form, leafLengths, seedMasses]);
 
   const submit = async (event: FormEvent) => {
@@ -248,25 +256,49 @@ export default function Home() {
           <WorksheetDownload />
 
           <section className="lesson-primer" aria-labelledby="lesson-primer-title">
-            <div className="primer-heading"><div><span className="section-kicker">03 / Lesson primer · 課前簡介</span><h2 id="lesson-primer-title">Prepare to investigate <span lang="zh-Hant">調查前準備</span></h2></div><span className="primer-language-note">English · 繁體中文</span></div>
+            <div className="primer-heading"><div><span className="section-kicker">03 / Lesson primer</span><h2 id="lesson-primer-title">Prepare to investigate</h2></div><span className="primer-language-note">English lesson · bilingual Key Terms</span></div>
             <div className="primer-main-grid">
-              <article className="primer-card">
-                <div className="primer-card-heading"><h3>Starter <span lang="zh-Hant">課堂導入</span></h3></div>
-                <p className="primer-card-subtitle">Phenotypic Observation <span lang="zh-Hant">表型觀察</span></p>
-                <div className="primer-prompt"><strong>Which is measured: hand span or tongue-rolling ability?</strong><span lang="zh-Hant">哪一項是量度所得：手掌跨度還是捲舌能力？</span></div>
-                <div className="primer-prompt"><strong>Compare the records. <span lang="zh-Hant">比較紀錄。</span></strong><ul><li><span>Measure hand span in centimetres.</span><span lang="zh-Hant">以厘米量度手掌跨度。</span></li><li><span>Classify tongue rolling as “can” or “cannot”.</span><span lang="zh-Hant">將捲舌能力分類為「可以」或「不可以」。</span></li></ul></div>
+              <article className="primer-card primer-card-starter">
+                <p className="starter-kicker">Starter · Prediction challenge</p>
+                <div className="primer-card-heading"><h3>Can you predict the pattern?</h3></div>
+                <p className="starter-intro">Become a data detective. Two traits create very different kinds of evidence—make your prediction before you reveal the clue.</p>
+                <div className="starter-comparison">
+                  <div className="starter-scenario"><span className="starter-scenario-tag">Measure</span><strong>Hand span</strong><p>Record each value in centimetres.</p></div>
+                  <div className="starter-scenario"><span className="starter-scenario-tag">Classify</span><strong>Tongue rolling</strong><p>Record “can” or “cannot”.</p></div>
+                </div>
+                <p className="starter-question">Which result will spread across a measured range, and which will fall into named groups? What graph would you choose for each?</p>
+                <button type="button" className="starter-reveal-button" aria-controls="starter-prediction" aria-expanded={starterRevealed} onClick={() => setStarterRevealed((shown) => !shown)}>{starterRevealed ? "Hide the clue" : "Reveal a clue"}</button>
+                <div id="starter-prediction" className="starter-prediction" hidden={!starterRevealed}><strong>One possible prediction</strong><p>Hand-span measurements can spread across a continuous range, so a histogram can show their distribution. Tongue-rolling responses fit named categories, so a bar chart can keep the groups separate.</p></div>
               </article>
-              <article className="primer-card">
-                <div className="primer-card-heading"><h3>Learning Objectives <span lang="zh-Hant">學習目標</span></h3></div>
+              <article className="primer-card primer-card-objectives">
+                <div className="primer-card-heading"><h3>What · Why · How</h3></div>
                 <div className="primer-objectives">
-                  <div className="primer-objective"><strong>What · 內容</strong><p>Investigate measured and categorical traits.<span lang="zh-Hant">探究可量度特徵與類別特徵。</span></p></div>
-                  <div className="primer-objective"><strong>Why · 原因</strong><p>Infer how continuous and discontinuous variation differ.<span lang="zh-Hant">推斷連續變異與不連續變異之間的分別。</span></p></div>
-                  <div className="primer-objective"><strong>How · 方法</strong><p>Measure, classify, tabulate and graph evidence.<span lang="zh-Hant">量度、分類、製作表格，並以圖表呈現證據。</span></p></div>
+                  <div className="primer-objective"><strong>What</strong><p>Investigate measured and categorical traits.</p></div>
+                  <div className="primer-objective"><strong>Why</strong><p>Explain how continuous and discontinuous variation differ.</p></div>
+                  <div className="primer-objective"><strong>How</strong><p>Measure, classify, tabulate and graph evidence.</p></div>
                 </div>
               </article>
               <article className="primer-card primer-card-terms">
                 <div className="primer-card-heading"><h3>Key Terms <span lang="zh-Hant">關鍵詞彙</span></h3></div>
-                <div className="primer-term-grid">{lessonKeyTerms.map((item) => <div className="primer-term" key={item.english}><div className="primer-term-name"><strong>{item.english}</strong><strong lang="zh-Hant">{item.chinese}</strong></div><p>{item.definition}<span lang="zh-Hant">{item.definitionZh}</span></p></div>)}</div>
+                <div className="primer-term-grid">{lessonKeyTerms.map((item) => {
+                  const isFlipped = flippedTerms.has(item.english);
+                  return (
+                    <button type="button" className={`primer-term-card${isFlipped ? " is-flipped" : ""}`} key={item.english} onClick={() => toggleTermCard(item.english)} aria-pressed={isFlipped} aria-label={`${item.english}. ${isFlipped ? `${item.definition} ${item.definitionZh}. Activate to show the term.` : `${item.chinese}. Activate to show the definition.`}`}>
+                      <span className="primer-term-card-inner">
+                        <span className="primer-term-face primer-term-front" aria-hidden={isFlipped}>
+                          <span className="primer-term-name">{item.english}</span>
+                          <span className="primer-term-translation" lang="zh-Hant">{item.chinese}</span>
+                          <span className="primer-term-hint">Click or tap to reveal the definition</span>
+                        </span>
+                        <span className="primer-term-face primer-term-back" aria-hidden={!isFlipped}>
+                          <span className="primer-term-definition">{item.definition}</span>
+                          <span className="primer-term-translation" lang="zh-Hant">{item.definitionZh}</span>
+                          <span className="primer-term-hint">Click or tap to return to the term</span>
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}</div>
               </article>
             </div>
           </section>
@@ -286,6 +318,15 @@ export default function Home() {
             <img src="/assets/creator-giraffe.gif" alt="" width={50} height={50} />
             <strong>Created by Ms. Joyce Ho</strong>
           </div>
+          <section className="plenary-section" aria-labelledby="plenary-title">
+            <h2 id="plenary-title">Plenary</h2>
+            <ol>
+              <li>How are you going to plot the graphs?</li>
+              <li>Which variables did you measure, and which traits did you record as categories?</li>
+              <li>Can you spot any anomalies in the results? What makes those observations unusual?</li>
+              <li>What conclusions can you draw about variation, and what evidence supports them?</li>
+            </ol>
+          </section>
           <footer className="stage-footer"><div><Leaf size={15} /> Investigation 7 accepts multiple leaves per submission.</div><div>Consent first · body mass stays private · blood group is simulated.</div><div className="footer-mark">VL / 18.1</div></footer>
         </div>
       </section>
