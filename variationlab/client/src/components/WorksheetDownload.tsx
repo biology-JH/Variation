@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { BookOpen, Download, Languages } from "lucide-react";
 
 const englishWorksheetPath = "/downloads/variation-lab-student-worksheet.pdf";
 const bilingualWorksheetPath = "/downloads/variation-lab-student-worksheet-bilingual.pdf";
@@ -10,8 +10,8 @@ export default function WorksheetDownload() {
         <p className="worksheet-download-kicker">Offline field workbooks · 18-page A4 PDFs</p>
         <h3 id="worksheet-download-title">Take all eight investigations offline</h3>
         <div className="worksheet-language-icons" role="group" aria-label="Workbook language editions">
-          <span className="worksheet-language-icon"><span className="language-flag" aria-hidden="true">🇬🇧</span><span>English</span></span>
-          <span className="worksheet-language-icon"><span className="language-flag" aria-hidden="true">🇹🇼</span><span>Traditional Chinese keywords</span></span>
+          <span className="worksheet-language-icon"><BookOpen size={19} aria-hidden="true" /><span>English</span></span>
+          <span className="worksheet-language-icon"><Languages size={19} aria-hidden="true" /><span>Bilingual</span></span>
         </div>
       </div>
       <div className="worksheet-download-actions" aria-label="Student workbook PDF editions">

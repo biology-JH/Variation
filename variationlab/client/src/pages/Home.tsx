@@ -35,14 +35,14 @@ const emptySnapshot: Snapshot = {
 
 const categoryLabels: Record<string, string> = { can: "Can", cannot: "Cannot", brown: "Brown", blue: "Blue", green: "Green", hazel: "Hazel" };
 const lessonKeyTerms = [
-  { english: "Histogram", chinese: "直方圖", definition: "Bars touch.", definitionZh: "長條相連。" },
-  { english: "Bar chart", chinese: "棒形圖", definition: "Bars are separate.", definitionZh: "長條之間分開。" },
-  { english: "Continuous variation", chinese: "連續變異", definition: "Values lie along a measured range.", definitionZh: "數值分布於可量度的範圍內。" },
-  { english: "Discontinuous variation", chinese: "不連續變異", definition: "Traits fall into named categories.", definitionZh: "特徵分為有名稱的類別。" },
-  { english: "Variation", chinese: "變異", definition: "Differences between individuals.", definitionZh: "個體之間的差異。" },
-  { english: "Phenotype", chinese: "表現型", definition: "An observable characteristic.", definitionZh: "可觀察到的特徵。" },
-  { english: "Frequency", chinese: "頻數", definition: "The number of observations.", definitionZh: "觀察的次數。" },
-  { english: "Class interval", chinese: "組距", definition: "A range used to group values.", definitionZh: "用來將數值分組的範圍。" },
+  { english: "Histogram", chinese: "直方圖", definition: "Bars touch.", definitionZh: "長條相連。", image: "/assets/key-terms/histogram.png", imageAlt: "Histogram with touching bars across height intervals" },
+  { english: "Bar chart", chinese: "棒形圖", definition: "Bars are separate.", definitionZh: "長條之間分開。", image: "/assets/key-terms/bar-chart.png", imageAlt: "Separate coloured bars showing blood-group categories" },
+  { english: "Continuous variation", chinese: "連續變異", definition: "Values lie along a measured range.", definitionZh: "數值分布於可量度的範圍內。", image: "/assets/key-terms/continuous-variation.png", imageAlt: "People positioned along a continuous height range" },
+  { english: "Discontinuous variation", chinese: "不連續變異", definition: "Traits fall into named categories.", definitionZh: "特徵分為有名稱的類別。", image: "/assets/key-terms/discontinuous-variation.png", imageAlt: "People grouped by the distinct blood categories A, B, AB and O" },
+  { english: "Variation", chinese: "變異", definition: "Differences between individuals.", definitionZh: "個體之間的差異。", image: "/assets/key-terms/variation.png", imageAlt: "Four people with visible individual differences" },
+  { english: "Phenotype", chinese: "表現型", definition: "An observable characteristic.", definitionZh: "可觀察到的特徵。", image: "/assets/key-terms/phenotype.png", imageAlt: "Close-up showing two different eye colours" },
+  { english: "Frequency", chinese: "頻數", definition: "The number of observations.", definitionZh: "觀察的次數。", image: "/assets/key-terms/frequency.png", imageAlt: "Examples of categories represented by an apple, mug and leaf" },
+  { english: "Class interval", chinese: "組距", definition: "A range used to group values.", definitionZh: "用來將數值分組的範圍。", image: "/assets/key-terms/class-interval.png", imageAlt: "People grouped across measured height intervals" },
 ];
 
 function Field({ label, unit, hint, value, onChange, type = "number", min, max, step = "any" }: { label: string; unit?: string; hint?: string; value: string; onChange: (value: string) => void; type?: string; min?: string; max?: string; step?: string }) {
@@ -286,6 +286,7 @@ export default function Home() {
                     <button type="button" className={`primer-term-card${isFlipped ? " is-flipped" : ""}`} key={item.english} onClick={() => toggleTermCard(item.english)} aria-pressed={isFlipped} aria-label={`${item.english}. ${isFlipped ? `${item.definition} ${item.definitionZh}. Activate to show the term.` : `${item.chinese}. Activate to show the definition.`}`}>
                       <span className="primer-term-card-inner">
                         <span className="primer-term-face primer-term-front" aria-hidden={isFlipped}>
+                          <img className="primer-term-image" src={item.image} alt={item.imageAlt} />
                           <span className="primer-term-name">{item.english}</span>
                           <span className="primer-term-translation" lang="zh-Hant">{item.chinese}</span>
                           <span className="primer-term-hint">Click or tap to reveal the definition</span>
@@ -314,10 +315,6 @@ export default function Home() {
             <ChartFrame number="07" title="Leaf length" tag="HISTOGRAM / cm" image="/assets/pdf/investigations/investigation-7.png" emptyLabel={snapshot.histograms.leafLength.bins.length ? "Grouped intervals · bars touch" : "Add leaf rows to start the interval"}><HistogramChart histogram={snapshot.histograms.leafLength} /></ChartFrame>
             <ChartFrame number="08" title="Seed mass" tag="HISTOGRAM / g" image="/assets/pdf/investigations/investigation-8.png" emptyLabel={snapshot.histograms.seedMass.bins.length ? "Grouped intervals · bars touch" : "Enter seed mass to start the interval"}><HistogramChart histogram={snapshot.histograms.seedMass} /></ChartFrame>
           </div>
-          <div className="creator-credit">
-            <img src="/assets/creator-giraffe.gif" alt="" width={50} height={50} />
-            <strong>Created by Ms. Joyce Ho</strong>
-          </div>
           <section className="plenary-section" aria-labelledby="plenary-title">
             <h2 id="plenary-title">Plenary</h2>
             <ol>
@@ -327,6 +324,10 @@ export default function Home() {
               <li>What conclusions can you draw about variation, and what evidence supports them?</li>
             </ol>
           </section>
+          <div className="creator-credit">
+            <img src="/assets/creator-giraffe.gif" alt="" width={50} height={50} />
+            <strong>Created by Ms. Joyce Ho</strong>
+          </div>
           <footer className="stage-footer"><div><Leaf size={15} /> Investigation 7 accepts multiple leaves per submission.</div><div>Consent first · body mass stays private · blood group is simulated.</div><div className="footer-mark">VL / 18.1</div></footer>
         </div>
       </section>
