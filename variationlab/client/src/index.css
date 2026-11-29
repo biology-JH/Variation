@@ -367,8 +367,50 @@ body { font-size: 26px; }
 .worksheet-language-icon { white-space: nowrap; }
 .worksheet-language-icon svg { flex: 0 0 auto; color: #3856c8; }
 
-/* High-contrast Plenary panel for classroom projection. */
-.plenary-section { border-color: #e3b949; background: #fff0bd; color: #1c2b45; box-shadow: inset 5px 0 0 #d78a27, 0 10px 26px rgba(8,18,40,.18); }
-.plenary-section h2 { color: #853d16; }
-.plenary-section li { color: #24344d; }
+/* Separate the What · Why · How learning panel from the lavender Starter and white cards. */
+.primer-card-objectives { border: 2px solid #8ac5a9; background: linear-gradient(135deg, #e6f7ef 0%, #fafffc 100%); }
+.primer-card-objectives .primer-card-heading h3, .primer-card-objectives .primer-objective > strong { color: #14583f; }
+.primer-card-objectives .primer-card-heading h3 { font-size: 32px; line-height: 1.05; }
+
+/* Large-print classroom copy: headings may be larger, while dense graph-axis ticks retain space. */
+.dashboard-content .section-kicker,
+.dashboard-content .counter-label,
+.dashboard-content .counter-caption,
+.dashboard-content .updated-stamp,
+.dashboard-content .lesson-strip p,
+.dashboard-content .worksheet-download-kicker,
+.dashboard-content .worksheet-language-icon,
+.dashboard-content .worksheet-download-link-copy small,
+.dashboard-content .chart-section-heading > span,
+.dashboard-content .chart-number,
+.dashboard-content .evidence-tag,
+.dashboard-content .chart-footnote,
+.dashboard-content .chart-empty,
+.dashboard-content .stage-footer,
+.dashboard-content .starter-kicker,
+.dashboard-content .starter-intro,
+.dashboard-content .starter-scenario-tag,
+.dashboard-content .starter-scenario p,
+.dashboard-content .starter-question,
+.dashboard-content .starter-reveal-button,
+.dashboard-content .starter-prediction,
+.dashboard-content .primer-objective > strong,
+.dashboard-content .primer-objective p,
+.dashboard-content .primer-term-name,
+.dashboard-content .primer-term-definition,
+.dashboard-content .primer-term-translation,
+.dashboard-content .primer-term-hint {
+  font-size: 22px;
+  line-height: 1.35;
+}
+.dashboard-content .starter-kicker, .dashboard-content .starter-scenario-tag { letter-spacing: .04em; }
+.chart-card-top { min-height: 52px; }
+.chart-number { top: 0; transform: none; }
+.chart-card-top .evidence-tag { font-size: 22px; line-height: 1.15; letter-spacing: .04em; }
+.header-live-status, .pdf-title-overlay > span { font-size: 22px; }
+
+/* Light-blue, high-contrast Plenary panel for classroom projection. */
+.plenary-section { border-color: #8fb7f4; background: #eaf2ff; color: #162a4a; box-shadow: inset 5px 0 0 #4263c5, 0 10px 26px rgba(8,18,40,.18); }
+.plenary-section h2 { color: #183c85; }
+.plenary-section li { color: #203453; }
 .creator-credit { margin-top: 18px; }

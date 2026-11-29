@@ -30,7 +30,7 @@
 
 ## Plenary
 
-- [x] Add a high-contrast, distinct-colour Plenary section after the investigation cards. Set the font size of the Plenary section to 22px (or 22pt). Start with the exact question “How are you going to plot the graphs?” and include wrap-up questions about identifying variables, spotting anomalies, and drawing conclusions from evidence. Put the “Created by Ms. Joyce Ho” credit directly underneath this final panel; keep the giraffe and bold credit text at 22px or larger.
+- [x] Add a high-contrast, light-blue Plenary section after the investigation cards. Set the font size of the Plenary section to 22px (or 22pt). Start with the exact question “How are you going to plot the graphs?” and include wrap-up questions about identifying variables, spotting anomalies, and drawing conclusions from evidence. Put the “Created by Ms. Joyce Ho” credit directly underneath this final panel; keep the giraffe and bold credit text at 22px or larger.
 
 ## Teacher utilities and production safety
 
@@ -62,6 +62,10 @@
 ## Creator credit
 
 - [x] Immediately after the final dashboard panel, add a right-aligned credit reading **Created by Ms. Joyce Ho** in bold white 24px text, with the supplied animated giraffe GIF immediately before the text at exactly 50 × 50px. Keep the rest of the blog unchanged and preserve the GIF animation, publish through the connected GitHub-to-Vercel workflow, and verify the live site.
+
+## Classroom readability and learning objectives
+
+- [x] Remove the exact “English lesson · bilingual Key Terms” tagline. Give the What · Why · How learning-objectives card a distinct mint-colored panel and a 32px title (larger than 24px). Set classroom-facing lesson copy, Key Terms card text, and investigation metadata to at least 22px; keep dense graph-axis ticks compact enough to avoid overlap.
 
 ## Managed project and delivery
 

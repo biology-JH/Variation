@@ -256,7 +256,7 @@ export default function Home() {
           <WorksheetDownload />
 
           <section className="lesson-primer" aria-labelledby="lesson-primer-title">
-            <div className="primer-heading"><div><span className="section-kicker">03 / Lesson primer</span><h2 id="lesson-primer-title">Prepare to investigate</h2></div><span className="primer-language-note">English lesson · bilingual Key Terms</span></div>
+            <div className="primer-heading"><div><span className="section-kicker">03 / Lesson primer</span><h2 id="lesson-primer-title">Prepare to investigate</h2></div></div>
             <div className="primer-main-grid">
               <article className="primer-card primer-card-starter">
                 <p className="starter-kicker">Starter · Prediction challenge</p>

@@ -67,6 +67,10 @@ Create a separate PDF from a copy of the approved English Typst source; preserve
 - **Wordmark / logo:** a stacked “VL” monogram formed from one vertical measurement rule and one split category bar.
 - **Signature brand color:** electric cobalt `#5b7cff`.
 
+### Readability refinements
+
+Remove the exact “English lesson · bilingual Key Terms” tagline. Give the What · Why · How learning-objectives card its own pale mint panel, distinct from the Starter and Key Terms cards, and set its title to 32px so it stands clearly above 24px. Use a high-contrast light-blue Plenary panel. Use at least 22px for classroom-facing lesson copy, Key Terms card text, and investigation metadata; retain compact graph-axis tick labels where dense plots need them to prevent overlap.
+
 ## Backend and frontend behavior
 
 - Public POST submissions never require authentication and never accept a name, email, student ID, or arbitrary metadata. A required `consent: true` value is checked server-side and never persisted.
