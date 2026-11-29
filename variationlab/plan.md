@@ -12,7 +12,7 @@ The supplied database export has zero user records and zero class submissions. T
 
 ## Project structure
 
-- `client/src/pages/Home.tsx` — responsive entry/dashboard composition, consent state, bounded add-row controls, SSE/polling subscription, teacher utilities, Recharts visualizations, and the right-aligned creator credit immediately after investigation 8.
+- `client/src/pages/Home.tsx` — responsive entry/dashboard composition, consent state, bounded add-row controls, SSE/polling subscription, teacher utilities, Recharts visualizations, and the right-aligned bold white 24px creator credit immediately after investigation 8.
 - `client/src/index.css` — the midnight-observatory × field-notebook visual system, preserving the existing left entry rail, cover, and form layout while changing only the right dashboard to two investigation cards per row when its content width can fit the unchanged PDF-sized pictures; use a one-column fallback within that panel to prevent overflow.
 - `client/public/assets/pdf/` — supplied PDF-derived collage and matching investigation pictures extracted from the PDF; the header uses the supplied cover panels edge-to-edge. Investigation pictures display at the PDF's printed physical width (about 316 CSS px at 96 CSS px/in), with full natural aspect-derived height and no crop.
 - `client/public/assets/creator-giraffe.gif` — the supplied animated GIF, displayed at 50 × 50 px immediately before the creator credit.

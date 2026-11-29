@@ -46,7 +46,7 @@
 
 ## Creator credit
 
-- [x] Immediately after the final dashboard panel, add a right-aligned credit reading **Created by Ms. Joyce Ho** in bold 22px text, with the supplied animated giraffe GIF immediately before the text at exactly 50 × 50px. Keep the rest of the blog unchanged, preserve the GIF animation, publish through the connected GitHub-to-Vercel workflow, and verify the live site.
+- [ ] Immediately after the final dashboard panel, add a right-aligned credit reading **Created by Ms. Joyce Ho** in bold white 24px text, with the supplied animated giraffe GIF immediately before the text at exactly 50 × 50px. Keep the rest of the blog unchanged, preserve the GIF animation, publish through the connected GitHub-to-Vercel workflow, and verify the live site.
 
 ## Managed project and delivery
 
