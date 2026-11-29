@@ -44,6 +44,10 @@
 - [x] Include a compact English–Traditional Chinese keyword key within the existing student guide and inline translations for the investigation names and essential keywords: variation, continuous/discontinuous variation, measurement, sample, risk assessment, hazard/control, safety/privacy/voluntary participation, category, tally, frequency, frequency table, histogram, bar chart, interval/bin, horizontal/x-axis, vertical/y-axis, and the eight investigation traits/categories. Do not translate full paragraphs or add appendix pages. Render every Traditional Chinese glyph correctly with an installed CJK font and keep large-print sizing (12 pt body, no visible text smaller than 11.5 pt); the bilingual edition preserves the same 18-page structure.
 - [x] Add a second accessible static-download action on the website, clearly distinguished as the English workbook with Traditional Chinese keyword translations, alongside the unchanged English download. The bilingual PDF is bundled for offline use and requires no live class data, API, or database request.
 
+## Creator credit
+
+- [ ] Immediately after the final dashboard panel, add a right-aligned credit reading **Created by Ms. Joyce Ho** in bold 22px text, with the supplied animated giraffe GIF immediately before the text at exactly 50 × 50px. Keep the rest of the blog unchanged, preserve the GIF animation, publish through the connected GitHub-to-Vercel workflow, and verify the live site.
+
 ## Managed project and delivery
 
 - [x] The Manus-managed server and database were enabled during the initial restoration; its original checked-in MySQL migrations were applied to the empty MySQL database. The supplied snapshot contains zero user rows and zero class-submission rows. The managed MySQL resource remains provisioned and is not used by the converted PostgreSQL application.

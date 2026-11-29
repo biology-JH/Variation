@@ -246,6 +246,10 @@ export default function Home() {
             <ChartFrame number="07" title="Leaf length" tag="HISTOGRAM / cm" image="/assets/pdf/investigations/investigation-7.png" emptyLabel={snapshot.histograms.leafLength.bins.length ? "Grouped intervals · bars touch" : "Add leaf rows to start the interval"}><HistogramChart histogram={snapshot.histograms.leafLength} /></ChartFrame>
             <ChartFrame number="08" title="Seed mass" tag="HISTOGRAM / g" image="/assets/pdf/investigations/investigation-8.png" emptyLabel={snapshot.histograms.seedMass.bins.length ? "Grouped intervals · bars touch" : "Enter seed mass to start the interval"}><HistogramChart histogram={snapshot.histograms.seedMass} /></ChartFrame>
           </div>
+          <div className="creator-credit">
+            <img src="/assets/creator-giraffe.gif" alt="" width={50} height={50} />
+            <strong>Created by Ms. Joyce Ho</strong>
+          </div>
           <footer className="stage-footer"><div><Leaf size={15} /> Investigation 7 accepts multiple leaves per submission.</div><div>Consent first · body mass stays private · blood group is simulated.</div><div className="footer-mark">VL / 18.1</div></footer>
         </div>
       </section>
