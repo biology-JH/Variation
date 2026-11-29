@@ -14,8 +14,14 @@
 - [x] The dashboard shows total sample size N as the number of submission rows and refreshes from the shared data without a forced page reload.
 - [x] Server-Sent Events are served at `/api/class-data/stream`; the client has a five-second polling fallback when the live stream is unavailable.
 - [x] Dashboard cards are strictly ordered Investigations 1–8. Investigations 1, 2, 3, 7, and 8 show touching-bar histograms with automatically adapting intervals; Investigations 4, 5, and 6 show separated categorical bars and tallies.
-- [x] Change only the right-hand investigation board: preserve the existing left entry rail, cover/header, form, and all other layout. Show two wider cards per row in pairs 1/2, 3/4, 5/6, and 7/8 whenever that panel can fit them; switch only that board to one column when it is too narrow. Keep every investigation picture at its existing 316px width and natural height; do not resize, overlap, or crop pictures. Chart titles, tags, plots, and footnotes must fit or wrap without overlapping text or overflowing the board. Remove investigation-card drop shadows and hover lift.
+- [x] Make the left panel hidden/collapsed by default and set it to expand only when clicked (for example, with a toggle button). When the left panel is hidden, allow the right panel to automatically expand and take up the extra available width.
+- [x] Arrange the eight investigation cards in chronological order in a 2-column by 4-row grid (two investigations per row: 1/2, 3/4, 5/6, and 7/8). On narrow screens, use a one-column fallback to prevent overflow.
+- [x] Make pictures inside each investigation card as large as the available card/deck space allows while keeping them contained: preserve the natural aspect ratio, with no overflow, cropping, or distortion. Chart titles, tags, plots, and footnotes must continue to fit or wrap without overlapping text; investigation-card shadows and hover lift remain removed.
 - [x] The public GET snapshot and SSE payload contain only grouped histogram intervals/frequencies and category tallies—not raw observations, per-row arrays, submission IDs, or exact minimum/maximum values. Student-facing grouping labels remain neutral and totals protect privacy; full rows are available only through teacher-key-protected CSV export.
+
+## Bilingual lesson primer
+
+- [x] Before the investigation grid, add the Starter, Learning Objectives, and Key Terms from the supplied PowerPoint, with all content presented in both English and Traditional Chinese. Include both starter prompts, the What/Why/How objectives, and the slide's key terms with bilingual definitions.
 
 ## Teacher utilities and production safety
 
@@ -46,7 +52,7 @@
 
 ## Creator credit
 
-- [x] Immediately after the final dashboard panel, add a right-aligned credit reading **Created by Ms. Joyce Ho** in bold white 24px text, with the supplied animated giraffe GIF immediately before the text at exactly 50 × 50px. Keep the rest of the blog unchanged, preserve the GIF animation, publish through the connected GitHub-to-Vercel workflow, and verify the live site.
+- [x] Immediately after the final dashboard panel, add a right-aligned credit reading **Created by Ms. Joyce Ho** in bold white 24px text, with the supplied animated giraffe GIF immediately before the text at exactly 50 × 50px. Keep the rest of the blog unchanged and preserve the GIF animation, publish through the connected GitHub-to-Vercel workflow, and verify the live site.
 
 ## Managed project and delivery
 

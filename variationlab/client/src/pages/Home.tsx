@@ -34,6 +34,17 @@ const emptySnapshot: Snapshot = {
 };
 
 const categoryLabels: Record<string, string> = { can: "Can", cannot: "Cannot", brown: "Brown", blue: "Blue", green: "Green", hazel: "Hazel" };
+const lessonKeyTerms = [
+  { english: "Histogram", chinese: "直方圖", definition: "Bars touch.", definitionZh: "長條相連。" },
+  { english: "Discontinuous variation", chinese: "不連續變異", definition: "Traits fall into named categories.", definitionZh: "特徵分為有名稱的類別。" },
+  { english: "Continuous variation", chinese: "連續變異", definition: "Values lie along a measured range.", definitionZh: "數值分布於可量度的範圍內。" },
+  { english: "Bar chart", chinese: "棒形圖", definition: "Bars are separate.", definitionZh: "長條之間分開。" },
+  { english: "Variation", chinese: "變異", definition: "Differences between individuals.", definitionZh: "個體之間的差異。" },
+  { english: "Phenotype", chinese: "表現型", definition: "An observable characteristic.", definitionZh: "可觀察到的特徵。" },
+  { english: "Frequency", chinese: "頻數", definition: "The number of observations.", definitionZh: "觀察的次數。" },
+  { english: "Class interval", chinese: "組距", definition: "A range used to group values.", definitionZh: "用來將數值分組的範圍。" },
+];
+
 function Field({ label, unit, hint, value, onChange, type = "number", min, max, step = "any" }: { label: string; unit?: string; hint?: string; value: string; onChange: (value: string) => void; type?: string; min?: string; max?: string; step?: string }) {
   return (
     <label className="lab-field">
@@ -108,6 +119,7 @@ export default function Home() {
   const [seedMasses, setSeedMasses] = useState<string[]>([""]);
   const [submitting, setSubmitting] = useState(false);
   const [teacherOpen, setTeacherOpen] = useState(false);
+  const [entryPanelOpen, setEntryPanelOpen] = useState(false);
   const [teacherKey, setTeacherKey] = useState("");
   const [live, setLive] = useState(false);
   const [consentGiven, setConsentGiven] = useState(false);
@@ -190,8 +202,8 @@ export default function Home() {
   };
 
   return (
-    <main className="app-shell">
-      <aside className="entry-rail">
+    <main className={`app-shell ${entryPanelOpen ? "" : "entry-rail-collapsed"}`}>
+      <aside id="entry-panel" className="entry-rail" hidden={!entryPanelOpen}>
         <div className="brand-lockup"><div className="brand-mark"><span>V</span><span>L</span></div><div><p className="eyebrow">BIOLOGY / 18.1</p><h1>Variation Lab<span>Live</span></h1></div></div>
         <div className="rail-rule" />
         <div className="rail-intro"><span className="section-kicker">01 / Add evidence</span><h2>One class.<br /><i>Many patterns.</i></h2><p>Enter only the result you want to share. No names. No codes. Just the evidence.</p></div>
@@ -228,12 +240,36 @@ export default function Home() {
       </aside>
 
       <section className="dashboard-stage">
-        <header className="stage-header"><img className="pdf-header-image" src="/assets/pdf/header-edge-to-edge.png" alt="Two supplied lesson-PDF images composed edge-to-edge: a collage of variation investigations and a class field observation" /><div className="pdf-title-overlay"><span>Biology / 18.1</span><h2>Continuous <i>and</i><br />Discontinuous <em>Variation</em></h2></div><div className="header-live-status"><span className={`live-dot ${live ? "is-live" : ""}`} />{live ? "Live class signal" : "Connecting to class signal"}</div></header>
+        <header className="stage-header"><img className="pdf-header-image" src="/assets/pdf/header-edge-to-edge.png" alt="Two supplied lesson-PDF images composed edge-to-edge: a collage of variation investigations and a class field observation" /><button className="entry-panel-toggle" type="button" aria-controls="entry-panel" aria-expanded={entryPanelOpen} aria-label={entryPanelOpen ? "Hide evidence entry panel" : "Show evidence entry panel"} onClick={() => setEntryPanelOpen((open) => !open)}>{entryPanelOpen ? <X size={22} /> : <Plus size={22} />}<span>{entryPanelOpen ? "Hide entry panel" : "Add evidence"}</span></button><div className="pdf-title-overlay"><span>Biology / 18.1</span><h2>Continuous <i>and</i><br />Discontinuous <em>Variation</em></h2></div><div className="header-live-status"><span className={`live-dot ${live ? "is-live" : ""}`} />{live ? "Live class signal" : "Connecting to class signal"}</div></header>
 
         <div className="dashboard-content">
           <div className="dashboard-toolbar"><div><span className="section-kicker">02 / Class display</span><h2>Shared evidence board</h2></div><div className="sample-counter"><span className="counter-label"><Radio size={14} /> total sample size</span><strong>N = {snapshot.totalSampleSize}</strong><span className="counter-caption">anonymous submissions</span></div></div>
           <div className="lesson-strip"><div className="lesson-icon"><FlaskConical size={18} /></div><p><strong>Read the shape, not the person.</strong> The board gathers anonymous class observations and shows the pattern as it grows.</p><span className="updated-stamp">{snapshot.updatedAt ? `Updated ${new Date(snapshot.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Waiting for data"}</span></div>
           <WorksheetDownload />
+
+          <section className="lesson-primer" aria-labelledby="lesson-primer-title">
+            <div className="primer-heading"><div><span className="section-kicker">03 / Lesson primer · 課前簡介</span><h2 id="lesson-primer-title">Prepare to investigate <span lang="zh-Hant">調查前準備</span></h2></div><span className="primer-language-note">English · 繁體中文</span></div>
+            <div className="primer-main-grid">
+              <article className="primer-card">
+                <div className="primer-card-heading"><h3>Starter <span lang="zh-Hant">課堂導入</span></h3></div>
+                <p className="primer-card-subtitle">Phenotypic Observation <span lang="zh-Hant">表型觀察</span></p>
+                <div className="primer-prompt"><strong>Which is measured: hand span or tongue-rolling ability?</strong><span lang="zh-Hant">哪一項是量度所得：手掌跨度還是捲舌能力？</span></div>
+                <div className="primer-prompt"><strong>Compare the records. <span lang="zh-Hant">比較紀錄。</span></strong><ul><li><span>Measure hand span in centimetres.</span><span lang="zh-Hant">以厘米量度手掌跨度。</span></li><li><span>Classify tongue rolling as “can” or “cannot”.</span><span lang="zh-Hant">將捲舌能力分類為「可以」或「不可以」。</span></li></ul></div>
+              </article>
+              <article className="primer-card">
+                <div className="primer-card-heading"><h3>Learning Objectives <span lang="zh-Hant">學習目標</span></h3></div>
+                <div className="primer-objectives">
+                  <div className="primer-objective"><strong>What · 內容</strong><p>Investigate measured and categorical traits.<span lang="zh-Hant">探究可量度特徵與類別特徵。</span></p></div>
+                  <div className="primer-objective"><strong>Why · 原因</strong><p>Infer how continuous and discontinuous variation differ.<span lang="zh-Hant">推斷連續變異與不連續變異之間的分別。</span></p></div>
+                  <div className="primer-objective"><strong>How · 方法</strong><p>Measure, classify, tabulate and graph evidence.<span lang="zh-Hant">量度、分類、製作表格，並以圖表呈現證據。</span></p></div>
+                </div>
+              </article>
+              <article className="primer-card primer-card-terms">
+                <div className="primer-card-heading"><h3>Key Terms <span lang="zh-Hant">關鍵詞彙</span></h3></div>
+                <div className="primer-term-grid">{lessonKeyTerms.map((item) => <div className="primer-term" key={item.english}><div className="primer-term-name"><strong>{item.english}</strong><strong lang="zh-Hant">{item.chinese}</strong></div><p>{item.definition}<span lang="zh-Hant">{item.definitionZh}</span></p></div>)}</div>
+              </article>
+            </div>
+          </section>
 
           <div className="chart-section-heading"><span className="section-kicker">Investigations 1–8</span><span>Intervals and tallies update as the class grows</span></div>
           <div className="chart-grid chronological-grid">
